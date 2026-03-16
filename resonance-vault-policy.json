@@ -1,0 +1,54 @@
+{
+  "description": "Resonance Vault — Default Kopia Backup Policy for GitHub Repository Portfolios",
+  "version": "1.0.0",
+  "retention": {
+    "keepLatest": 10,
+    "keepDaily": 7,
+    "keepWeekly": 4,
+    "keepMonthly": 12,
+    "keepAnnual": 1
+  },
+  "compression": {
+    "compressorName": "zstd",
+    "minSize": 1024,
+    "onlyCompress": ["*.go", "*.js", "*.ts", "*.py", "*.rs", "*.dart", "*.java", "*.md", "*.json", "*.yaml", "*.toml", "*.css", "*.html"]
+  },
+  "scheduling": {
+    "intervalSeconds": 21600,
+    "timesOfDay": [
+      { "hour": 2, "minute": 0 }
+    ],
+    "manual": false
+  },
+  "files": {
+    "ignore": [
+      "node_modules/",
+      ".git/objects/",
+      "__pycache__/",
+      "target/debug/",
+      "build/",
+      "dist/",
+      ".next/",
+      "*.log",
+      ".DS_Store",
+      "Thumbs.db"
+    ],
+    "ignoreCacheDirs": true,
+    "maxFileSize": 104857600
+  },
+  "actions": {
+    "beforeSnapshotRoot": {
+      "command": "echo 'Resonance Vault: Pre-snapshot hook'",
+      "timeout": 30
+    },
+    "afterSnapshotRoot": {
+      "command": "echo 'Resonance Vault: Post-snapshot hook — logging to calendar'",
+      "timeout": 30
+    }
+  },
+  "tags": {
+    "resonance-vault": "true",
+    "portfolio-backup": "true"
+  },
+  "notes": "This policy is designed for Resonance Vault GitHub backup portfolios. Optimized for code repositories with sensible defaults for retention, compression, and file filtering."
+}
